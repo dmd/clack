@@ -1,4 +1,13 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.10"
+# dependencies = [
+#   "numpy",
+#   "requests",
+# ]
+# [tool.uv]
+# python-preference = "only-managed"
+# ///
 
 # editor.py was 100% vibe-coded by Claude
 
