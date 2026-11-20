@@ -9,6 +9,14 @@ import struct
 import time
 from flask import Flask, request, jsonify
 
+SERVER_NAME = 'pi'
+
+class localFlask(Flask):
+    def process_response(self, response):
+        response.headers['Server'] = SERVER_NAME
+        return(response)
+
+
 class PortTalker(object):
     def __init__(self, port):
         self.sp = serial.Serial(port, 57600, timeout=0.02)
@@ -55,7 +63,7 @@ def rotate(arr):
     rotated = rot90(array(line2d))
     return [''.join(row) for row in rotated]
 
-app = Flask(__name__)
+app = localFlask(__name__)
 
 @app.route('/clack/', methods=['POST'])
 def clack_set():
@@ -72,5 +80,5 @@ def clack_set():
 
 
 if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=8080, debug=False)
+    app.run(host='0.0.0.0', port=9090, debug=False)
     
